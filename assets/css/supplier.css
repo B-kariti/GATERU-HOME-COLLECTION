@@ -1,0 +1,114 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #f4f6f9;
+    font-family: Arial, sans-serif;
+    color: #263238;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+h1, h2 {
+    color: #20334a;
+}
+
+.form-section,
+.list-section {
+    background: white;
+    padding: 25px;
+    margin: 25px 0;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 11px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+textarea {
+    min-height: 80px;
+}
+
+button {
+    background: #176b50;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    margin-top: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #10523c;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.search-form input {
+    max-width: 350px;
+}
+
+.search-form button {
+    margin-top: 7px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+}
+
+th, td {
+    padding: 13px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #20334a;
+    color: white;
+}
+
+.success {
+    color: #176b50;
+}
+
+.error {
+    color: #c0392b;
+}
+
+@media (max-width: 700px) {
+    .list-section {
+        overflow-x: auto;
+    }
+
+    .search-form {
+        flex-wrap: wrap;
+    }
+}

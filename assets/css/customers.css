@@ -1,0 +1,161 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 25px;
+    color: #333;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+h1, h2 {
+    color: #243b55;
+}
+
+header {
+    margin-bottom: 25px;
+}
+
+header a {
+    text-decoration: none;
+    color: #245b91;
+}
+
+.summary-card {
+    background: #eef3f8;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.summary-card p {
+    font-size: 25px;
+    font-weight: bold;
+    color: #243b55;
+}
+
+.form-section,
+.customers-section {
+    margin-top: 30px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 7px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+button {
+    background: #243b55;
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #172a40;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.search-form input {
+    flex: 1;
+}
+
+.search-form button {
+    margin-top: 0;
+}
+
+.search-form a {
+    align-self: center;
+    color: #245b91;
+    text-decoration: none;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #243b55;
+    color: white;
+}
+
+tr:hover {
+    background: #f5f7fa;
+}
+
+.success {
+    background: #d8f3e3;
+    color: #17663a;
+    padding: 12px;
+    border-radius: 5px;
+    margin: 15px 0;
+}
+
+.error {
+    background: #ffe0e0;
+    color: #9b2020;
+    padding: 12px;
+    border-radius: 5px;
+    margin: 15px 0;
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 18px;
+    }
+
+    .search-form {
+        flex-direction: column;
+    }
+}

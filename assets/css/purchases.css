@@ -1,0 +1,140 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: #f4f6f9;
+    font-family: Arial, sans-serif;
+    color: #263238;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+}
+
+h1, h2, h3 {
+    color: #20334a;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 7px;
+}
+
+select,
+input {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    min-width: 0;
+}
+
+select {
+    width: 100%;
+}
+
+.product-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+button {
+    padding: 11px 18px;
+    background: #176b50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 10px 5px 10px 0;
+}
+
+button:hover {
+    background: #10523c;
+}
+
+.remove-btn {
+    background: #c0392b;
+}
+
+.success {
+    color: #176b50;
+    font-weight: bold;
+}
+
+.error {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+@media (max-width: 750px) {
+    .product-row {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 18px;
+    }
+}
+
+.summary-box {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+}
+
+.summary-card {
+    background: #f4f6f9;
+    padding: 20px;
+    border-radius: 8px;
+    min-width: 220px;
+}
+
+.summary-card h3 {
+    margin-top: 0;
+}
+
+.summary-card p {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.purchase-total {
+    text-align: right;
+    margin-top: 25px;
+}
+
+.print-button {
+    background: #20334a;
+}
+
+@media print {
+    a,
+    button {
+        display: none;
+    }
+
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .container {
+        box-shadow: none;
+    }
+}

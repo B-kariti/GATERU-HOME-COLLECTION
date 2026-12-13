@@ -13,11 +13,19 @@
         </p>
     </div>
 
-    <div class="footer-actions">
-        <a href="/retail_shop/auth/logout.php" class="logout-btn">
-            Logout
-        </a>
+  <div class="footer-actions">
+
+    <div class="footer-policy-links">
+        <a href="/retail_shop/privacy.php">Privacy Policy</a>
+
+        <a href="/retail_shop/terms.php">Terms of Use</a>
     </div>
+
+    <a href="/retail_shop/auth/logout.php" class="logout-btn">
+        Logout
+    </a>
+
+</div>
 
 </footer>
 

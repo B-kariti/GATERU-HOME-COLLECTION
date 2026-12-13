@@ -85,13 +85,21 @@ $full_name = htmlspecialchars(
 
     </section>
 
-    <footer class="dashboard-footer">
+   <footer class="dashboard-footer">
 
-        <a href="../auth/logout.php" class="logout-btn">
-            Logout
-        </a>
+    <div class="footer-policy-links">
 
-    </footer>
+        <a href="../privacy.php">Privacy Policy</a>
+
+        <a href="../terms.php">Terms of Use</a>
+
+    </div>
+
+    <a href="../auth/logout.php" class="logout-btn">
+        Logout
+    </a>
+
+</footer>
 
 </div>
 

@@ -138,3 +138,24 @@ body {
         padding: 23px;
     }
 }
+.footer-policy-links {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.footer-policy-links a {
+    color: #176b50;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.footer-policy-links a:hover {
+    color: #10523c;
+}
+
+.footer-policy-links a:focus-visible {
+    outline: 3px solid #d4a017;
+    outline-offset: 4px;
+}

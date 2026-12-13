@@ -15,11 +15,17 @@
 
   <div class="footer-actions">
 
-    <div class="footer-policy-links">
-        <a href="/retail_shop/privacy.php">Privacy Policy</a>
+<div class="footer-policy-links">
+    <a href="/retail_shop/privacy.php">Privacy Policy</a>
 
-        <a href="/retail_shop/terms.php">Terms of Use</a>
-    </div>
+    <a href="/retail_shop/terms.php">Terms and Conditions</a>
+
+    <a href="/retail_shop/cookie_policy.php">Cookie Policy</a>
+
+    <a href="/retail_shop/refund_policy.php">
+        Returns and Refunds Policy
+    </a>
+</div>
 
     <a href="/retail_shop/auth/logout.php" class="logout-btn">
         Logout

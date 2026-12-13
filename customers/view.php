@@ -3,8 +3,10 @@
 
 session_start();
 
-if (!isset($_SESSION['user_id']) ||
-    !in_array($_SESSION['role'], ['admin', 'salesperson'], true)) {
+if (
+    !isset($_SESSION['user_id']) ||
+    !in_array($_SESSION['role'], ['admin', 'salesperson'], true)
+) {
     header("Location: ../auth/login.php");
     exit();
 }
@@ -12,13 +14,14 @@ if (!isset($_SESSION['user_id']) ||
 require_once "../config/database.php";
 
 function e($value) {
-    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+    return htmlspecialchars((string)($value ?? ''), ENT_QUOTES, 'UTF-8');
 }
 
 $customer_id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
-if (!$customer_id) {
-    die("Invalid customer ID.");
+if (!$customer_id || $customer_id < 1) {
+    http_response_code(400);
+    exit("Invalid customer ID.");
 }
 
 // Fetch customer details
@@ -27,12 +30,13 @@ $stmt = $conn->prepare("
     FROM customers
     WHERE id = ?
 ");
-$stmt->execute([$customer_id]);
 
+$stmt->execute([$customer_id]);
 $customer = $stmt->fetch(PDO::FETCH_ASSOC);
 
 if (!$customer) {
-    die("Customer not found.");
+    http_response_code(404);
+    exit("Customer not found.");
 }
 
 // Fetch customer purchase summary
@@ -82,15 +86,20 @@ $stmt = $conn->prepare("
 $stmt->execute([$customer_id]);
 $sales = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+$dashboard = $_SESSION['role'] === 'admin'
+    ? '../admin/dashboard.php'
+    : '../salesperson/dashboard.php';
+
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Customer Profile</title>
+    <title>Customer Profile | Gateru Home Collection</title>
 
     <link rel="stylesheet" href="../assets/css/customers.css">
 </head>
@@ -99,122 +108,174 @@ $sales = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 <div class="container">
 
-    <h1>Customer Profile</h1>
-
-    <p>
-        <a href="index.php">Back to Customers</a>
-    </p>
-
-    <hr>
-
-    <h2><?= e($customer['full_name']) ?></h2>
-
-    <p><strong>Phone:</strong>
-        <?= e($customer['phone'] ?: 'Not provided') ?>
-    </p>
-
-    <p><strong>Email:</strong>
-        <?= e($customer['email'] ?: 'Not provided') ?>
-    </p>
-
-    <p><strong>Address:</strong>
-        <?= e($customer['address'] ?: 'Not provided') ?>
-    </p>
-
-    <p><strong>Customer since:</strong>
-        <?= e($customer['created_at']) ?>
-    </p>
-
-    <hr>
-
-    <h2>Purchase Summary</h2>
-
-    <div class="summary">
-
-        <div class="summary-card">
-            <h3>Total Purchases</h3>
-            <p><?= (int)$summary['total_purchases'] ?></p>
+    <header class="profile-header">
+        <div>
+            <h1>Customer Profile</h1>
+            <p>Customer information and purchase history.</p>
         </div>
 
-        <div class="summary-card">
-            <h3>Total Spent</h3>
-            <p>KES <?= number_format($totalSpent, 2) ?></p>
+        <div class="header-links">
+            <a href="index.php">Back to Customers</a>
+            <a href="<?= e($dashboard) ?>">Dashboard</a>
+        </div>
+    </header>
+
+    <!-- Customer Information -->
+    <section class="profile-section">
+
+        <h2><?= e($customer['full_name']) ?></h2>
+
+        <div class="customer-details">
+
+            <div class="detail-item">
+                <span>Phone Number</span>
+                <strong><?= e($customer['phone'] ?: 'Not provided') ?></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Email Address</span>
+                <strong><?= e($customer['email'] ?: 'Not provided') ?></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Address</span>
+                <strong><?= e($customer['address'] ?: 'Not provided') ?></strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Customer Since</span>
+                <strong><?= e($customer['created_at']) ?></strong>
+            </div>
+
         </div>
 
-        <div class="summary-card">
-            <h3>Total Paid</h3>
-            <p>KES <?= number_format($totalPaid, 2) ?></p>
+        <p class="privacy-notice">
+            This profile contains customer personal information and purchase
+            records. Access it only for authorised shop activities.
+            See our
+            <a href="../privacy.php" target="_blank" rel="noopener noreferrer">
+                Privacy Policy
+            </a>
+            for information about handling customer data.
+        </p>
+
+    </section>
+
+    <!-- Purchase Summary -->
+    <section class="purchase-section">
+
+        <h2>Purchase Summary</h2>
+
+        <div class="summary">
+
+            <div class="summary-card">
+                <h3>Total Purchases</h3>
+                <p><?= (int)$summary['total_purchases'] ?></p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Total Spent</h3>
+                <p>KES <?= number_format($totalSpent, 2) ?></p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Total Paid</h3>
+                <p>KES <?= number_format($totalPaid, 2) ?></p>
+            </div>
+
+            <div class="summary-card balance-card">
+                <h3>Outstanding Balance</h3>
+                <p>KES <?= number_format($balance, 2) ?></p>
+            </div>
+
         </div>
 
-        <div class="summary-card">
-            <h3>Outstanding Balance</h3>
-            <p>KES <?= number_format($balance, 2) ?></p>
-        </div>
+    </section>
 
-    </div>
+    <!-- Purchase History -->
+    <section class="history-section">
 
-    <hr>
+        <h2>Purchase History</h2>
 
-    <h2>Purchase History</h2>
+        <?php if (count($sales) > 0): ?>
 
-    <?php if (count($sales) > 0): ?>
+            <div class="table-container">
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Invoice</th>
-                    <th>Date</th>
-                    <th>Salesperson</th>
-                    <th>Total</th>
-                    <th>Paid</th>
-                    <th>Balance</th>
-                    <th>Status</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
+                <table>
 
-            <tbody>
+                    <thead>
+                        <tr>
+                            <th>Invoice</th>
+                            <th>Date</th>
+                            <th>Salesperson</th>
+                            <th>Total</th>
+                            <th>Paid</th>
+                            <th>Balance</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
 
-            <?php foreach ($sales as $sale): ?>
+                    <tbody>
 
-                <?php
-                    $saleTotal = (float)$sale['total_amount'];
-                    $salePaid = (float)$sale['amount_paid'];
-                    $saleBalance = $saleTotal - $salePaid;
-                ?>
+                    <?php foreach ($sales as $sale): ?>
 
-                <tr>
-                    <td><?= e($sale['invoice_number']) ?></td>
+                        <?php
+                            $saleTotal = (float)$sale['total_amount'];
+                            $salePaid = (float)$sale['amount_paid'];
+                            $saleBalance = $saleTotal - $salePaid;
+                        ?>
 
-                    <td><?= e($sale['sale_date']) ?></td>
+                        <tr>
+                            <td><?= e($sale['invoice_number']) ?></td>
 
-                    <td><?= e($sale['salesperson'] ?? 'Unknown') ?></td>
+                            <td><?= e($sale['sale_date']) ?></td>
 
-                    <td>KES <?= number_format($saleTotal, 2) ?></td>
+                            <td><?= e($sale['salesperson'] ?? 'Unknown') ?></td>
 
-                    <td>KES <?= number_format($salePaid, 2) ?></td>
+                            <td>KES <?= number_format($saleTotal, 2) ?></td>
 
-                    <td>KES <?= number_format($saleBalance, 2) ?></td>
+                            <td>KES <?= number_format($salePaid, 2) ?></td>
 
-                    <td><?= e(ucfirst($sale['sale_status'])) ?></td>
+                            <td>KES <?= number_format($saleBalance, 2) ?></td>
 
-                    <td>
-                        <a href="../sales/view.php?id=<?= (int)$sale['id'] ?>">
-                            View Invoice
-                        </a>
-                    </td>
-                </tr>
+                            <td>
+                                <span class="status">
+                                    <?= e(ucfirst($sale['sale_status'])) ?>
+                                </span>
+                            </td>
 
-            <?php endforeach; ?>
+                            <td>
+                                <a
+                                    class="invoice-link"
+                                    href="../sales/view.php?id=<?= (int)$sale['id'] ?>"
+                                >
+                                    View Invoice
+                                </a>
+                            </td>
+                        </tr>
 
-            </tbody>
-        </table>
+                    <?php endforeach; ?>
 
-    <?php else: ?>
+                    </tbody>
 
-        <p>This customer has no recorded purchases yet.</p>
+                </table>
 
-    <?php endif; ?>
+            </div>
+
+        <?php else: ?>
+
+            <div class="empty-state">
+                <p>This customer has no recorded purchases yet.</p>
+            </div>
+
+        <?php endif; ?>
+
+    </section>
+
+    <footer class="profile-footer">
+        <p>Gateru Home Collection &copy; <?= date('Y') ?></p>
+    </footer>
 
 </div>
 

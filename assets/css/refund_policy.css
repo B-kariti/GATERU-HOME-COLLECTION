@@ -1,0 +1,85 @@
+
+.refund-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: #f5f6fa;
+    box-sizing: border-box;
+}
+
+.refund-content {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+}
+
+.refund-content h1 {
+    color: #172b4d;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.refund-content h2 {
+    color: #172b4d;
+    font-size: 20px;
+    margin-top: 30px;
+    margin-bottom: 12px;
+}
+
+.refund-content p,
+.refund-content li {
+    color: #444;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.refund-content ul {
+    padding-left: 25px;
+}
+
+.last-updated {
+    color: #777 !important;
+    font-size: 13px !important;
+    margin-bottom: 25px;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 12px 22px;
+    background: #172b4d;
+    color: #ffffff;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.back-button:hover {
+    background: #b8860b;
+}
+
+.back-button:focus-visible {
+    outline: 3px solid #b8860b;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .refund-container {
+        padding: 20px 12px;
+    }
+
+    .refund-content {
+        padding: 25px 18px;
+    }
+
+    .refund-content h1 {
+        font-size: 25px;
+    }
+
+    .refund-content h2 {
+        font-size: 18px;
+    }
+}

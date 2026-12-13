@@ -6,103 +6,125 @@ requireRole('admin');
 
 require_once "../config/database.php";
 
-// Generate CSRF token
+// CSRF token
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
 $message = "";
+$messageType = "";
 
+// Safe output
+function e($value) {
+    return htmlspecialchars((string)($value ?? ''), ENT_QUOTES, 'UTF-8');
+}
+
+// Create salesperson account
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if (!hash_equals(
         $_SESSION['csrf_token'],
         $_POST['csrf_token'] ?? ''
     )) {
-        die("Invalid request.");
-    }
 
-    $full_name = trim($_POST['full_name']);
-    $username = trim($_POST['username']);
-    $email = trim($_POST['email']);
-    $password = $_POST['password'];
-
-    if (
-        $full_name === "" ||
-        $username === "" ||
-        $password === ""
-    ) {
-        $message = "Please fill in all required fields.";
-
-    } elseif (strlen($password) < 8) {
-
-        $message = "Password must have at least 8 characters.";
-
-    } elseif ($email !== "" &&
-        !filter_var($email, FILTER_VALIDATE_EMAIL)) {
-
-        $message = "Enter a valid email address.";
+        $message = "Invalid request. Please refresh the page.";
+        $messageType = "error";
 
     } else {
 
-        try {
+        $full_name = trim($_POST['full_name'] ?? '');
+        $username = trim($_POST['username'] ?? '');
+        $email = trim($_POST['email'] ?? '');
+        $password = $_POST['password'] ?? '';
 
-            $conn->beginTransaction();
+        if (
+            $full_name === "" ||
+            $username === "" ||
+            $password === ""
+        ) {
 
-            $hashed_password = password_hash(
-                $password,
-                PASSWORD_DEFAULT
-            );
+            $message = "Please fill in all required fields.";
+            $messageType = "error";
 
-            $stmt = $conn->prepare(
-                "INSERT INTO users
-                (full_name, username, email, password, role)
-                VALUES (?, ?, ?, ?, 'salesperson')"
-            );
+        } elseif (strlen($password) < 8) {
 
-            $stmt->execute([
-                $full_name,
-                $username,
-                $email !== "" ? $email : null,
-                $hashed_password
-            ]);
+            $message = "Password must have at least 8 characters.";
+            $messageType = "error";
 
-            $stmt = $conn->prepare(
-                "INSERT INTO audit_logs
-                (user_id, action, details)
-                VALUES (?, ?, ?)"
-            );
+        } elseif (
+            $email !== "" &&
+            !filter_var($email, FILTER_VALIDATE_EMAIL)
+        ) {
 
-            $stmt->execute([
-                $_SESSION['user_id'],
-                'Created salesperson',
-                'Created account for ' . $username
-            ]);
+            $message = "Enter a valid email address.";
+            $messageType = "error";
 
-            $conn->commit();
+        } else {
 
-            $message = "Salesperson account created successfully!";
+            try {
 
-        } catch (PDOException $e) {
+                $conn->beginTransaction();
 
-            if ($conn->inTransaction()) {
-                $conn->rollBack();
+                $hashed_password = password_hash(
+                    $password,
+                    PASSWORD_DEFAULT
+                );
+
+                $stmt = $conn->prepare("
+                    INSERT INTO users
+                    (full_name, username, email, password, role)
+                    VALUES (?, ?, ?, ?, 'salesperson')
+                ");
+
+                $stmt->execute([
+                    $full_name,
+                    $username,
+                    $email !== "" ? $email : null,
+                    $hashed_password
+                ]);
+
+                $stmt = $conn->prepare("
+                    INSERT INTO audit_logs
+                    (user_id, action, details)
+                    VALUES (?, ?, ?)
+                ");
+
+                $stmt->execute([
+                    $_SESSION['user_id'],
+                    'Created salesperson',
+                    'Created account for ' . $username
+                ]);
+
+                $conn->commit();
+
+                $message = "Salesperson account created successfully!";
+                $messageType = "success";
+
+                // Generate a new CSRF token after successful registration
+                $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+
+            } catch (PDOException $e) {
+
+                if ($conn->inTransaction()) {
+                    $conn->rollBack();
+                }
+
+                $message = "Registration failed. Username or email may already exist.";
+                $messageType = "error";
             }
-
-            $message = "Registration failed. Username or email may already exist.";
         }
     }
 }
 
 // Fetch all salespeople
-$stmt = $conn->query(
-    "SELECT id, full_name, username, email, status, created_at
-     FROM users
-     WHERE role = 'salesperson'
-     ORDER BY id DESC"
-);
+$stmt = $conn->query("
+    SELECT id, full_name, username, email, status, created_at
+    FROM users
+    WHERE role = 'salesperson'
+    ORDER BY id DESC
+");
 
-$salespeople = $stmt->fetchAll();
+$salespeople = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 ?>
 
@@ -113,103 +135,180 @@ $salespeople = $stmt->fetchAll();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Manage Salespeople</title>
+    <title>Salesperson Management | Gateru Home Collection</title>
+
+    <link rel="stylesheet" href="../assets/css/staff.css">
 </head>
 
 <body>
 
-    <h1>Salesperson Management</h1>
+<div class="container">
 
-    <p>
-        Welcome, <?= htmlspecialchars($_SESSION['full_name']) ?>
-    </p>
+    <header class="page-header">
 
-    <p>
-        <?= htmlspecialchars($message) ?>
-    </p>
+        <div>
+            <h1>Salesperson Management</h1>
+            <p>Manage salesperson accounts and employee records.</p>
+        </div>
 
-    <h2>Create Salesperson Account</h2>
+        <a href="dashboard.php" class="dashboard-link">
+            Back to Dashboard
+        </a>
 
-    <form method="POST">
+    </header>
 
-        <input type="hidden"
-               name="csrf_token"
-               value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+    <div class="welcome-message">
+        Welcome, <?= e($_SESSION['full_name'] ?? 'Administrator') ?>
+    </div>
 
-        <label>Full Name</label><br>
-        <input type="text" name="full_name" required>
-        <br><br>
+    <?php if ($message): ?>
+        <div class="<?= e($messageType) ?>">
+            <?= e($message) ?>
+        </div>
+    <?php endif; ?>
 
-        <label>Username</label><br>
-        <input type="text" name="username" required>
-        <br><br>
+    <section class="form-section">
 
-        <label>Email</label><br>
-        <input type="email" name="email">
-        <br><br>
+        <h2>Create Salesperson Account</h2>
 
-        <label>Password</label><br>
-        <input type="password" name="password" minlength="8" required>
-        <br><br>
+        <form method="POST">
 
-        <button type="submit">
-            Create Salesperson
-        </button>
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="<?= e($_SESSION['csrf_token']) ?>"
+            >
 
-    </form>
+            <label for="full_name">Full Name *</label>
+            <input
+                type="text"
+                id="full_name"
+                name="full_name"
+                maxlength="150"
+                placeholder="Enter salesperson's full name"
+                required
+            >
 
-    <hr>
+            <label for="username">Username *</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                maxlength="100"
+                placeholder="Choose a username"
+                required
+            >
 
-    <h2>Registered Salespeople</h2>
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                maxlength="150"
+                placeholder="Enter email address"
+            >
 
-    <table border="1" cellpadding="10">
+            <label for="password">Password *</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                minlength="8"
+                autocomplete="new-password"
+                placeholder="Minimum 8 characters"
+                required
+            >
 
-        <tr>
-            <th>ID</th>
-            <th>Full Name</th>
-            <th>Username</th>
-            <th>Email</th>
-            <th>Status</th>
-            <th>Date Created</th>
-        </tr>
+            <p class="privacy-notice">
+                Employee information is collected to create and manage
+                authorised staff accounts and maintain shop records.
+                Read our
+                <a href="../privacy.php" target="_blank" rel="noopener noreferrer">
+                    Privacy Policy
+                </a>
+                to understand how personal information is handled.
+            </p>
 
-        <?php foreach ($salespeople as $person): ?>
+            <button type="submit">
+                Create Salesperson
+            </button>
 
-        <tr>
-            <td><?= (int)$person['id'] ?></td>
+        </form>
 
-            <td>
-                <?= htmlspecialchars($person['full_name']) ?>
-            </td>
+    </section>
 
-            <td>
-                <?= htmlspecialchars($person['username']) ?>
-            </td>
+    <section class="staff-section">
 
-            <td>
-                <?= htmlspecialchars($person['email'] ?? '') ?>
-            </td>
+        <h2>Registered Salespeople</h2>
 
-            <td>
-                <?= htmlspecialchars($person['status']) ?>
-            </td>
+        <?php if (count($salespeople) > 0): ?>
 
-            <td>
-                <?= htmlspecialchars($person['created_at']) ?>
-            </td>
-        </tr>
+            <div class="table-container">
 
-        <?php endforeach; ?>
+                <table>
 
-    </table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Full Name</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Date Created</th>
+                        </tr>
+                    </thead>
 
-    <br>
+                    <tbody>
 
-    <a href="dashboard.php">Back to Dashboard</a>
+                        <?php foreach ($salespeople as $person): ?>
 
-    <br><br>
+                            <tr>
+                                <td><?= (int)$person['id'] ?></td>
 
-    <a href="../auth/logout.php">Logout</a>
+                                <td><?= e($person['full_name']) ?></td>
+
+                                <td><?= e($person['username']) ?></td>
+
+                                <td><?= e($person['email'] ?: '-') ?></td>
+
+                                <td>
+                                    <span class="status">
+                                        <?= e(ucfirst($person['status'])) ?>
+                                    </span>
+                                </td>
+
+                                <td><?= e($person['created_at']) ?></td>
+                            </tr>
+
+                        <?php endforeach; ?>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        <?php else: ?>
+
+            <p class="empty-message">
+                No salespeople have been registered yet.
+            </p>
+
+        <?php endif; ?>
+
+    </section>
+
+    <footer class="page-footer">
+
+        <a href="dashboard.php">Back to Dashboard</a>
+
+        <a href="../auth/logout.php">Logout</a>
+
+        <p>Gateru Home Collection &copy; <?= date('Y') ?></p>
+
+    </footer>
+
+</div>
 
 </body>
 </html>

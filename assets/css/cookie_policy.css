@@ -1,0 +1,97 @@
+
+.cookie-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: #f5f6fa;
+    box-sizing: border-box;
+}
+
+.cookie-content {
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+}
+
+.cookie-content h1 {
+    color: #172b4d;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.cookie-content h2 {
+    color: #172b4d;
+    font-size: 20px;
+    margin-top: 30px;
+    margin-bottom: 12px;
+}
+
+.cookie-content p,
+.cookie-content li {
+    color: #444;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.cookie-content ul {
+    padding-left: 25px;
+}
+
+.last-updated {
+    color: #777 !important;
+    font-size: 13px !important;
+    margin-bottom: 25px;
+}
+
+.cookie-content a {
+    color: #b8860b;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.cookie-content a:hover {
+    text-decoration: underline;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 12px 22px;
+    background: #172b4d;
+    color: #ffffff !important;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.back-button:hover {
+    background: #b8860b;
+    text-decoration: none !important;
+}
+
+.back-button:focus-visible,
+.cookie-content a:focus-visible {
+    outline: 3px solid #b8860b;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .cookie-container {
+        padding: 20px 12px;
+    }
+
+    .cookie-content {
+        padding: 25px 18px;
+    }
+
+    .cookie-content h1 {
+        font-size: 25px;
+    }
+
+    .cookie-content h2 {
+        font-size: 18px;
+    }
+}

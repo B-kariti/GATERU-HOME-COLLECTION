@@ -15,12 +15,18 @@ if (
     exit();
 }
 
+// CSRF token
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
 $message = "";
 $error = "";
+
+// Safe output function
+function e($value) {
+    return htmlspecialchars((string)($value ?? ''), ENT_QUOTES, 'UTF-8');
+}
 
 // Register customer
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -110,7 +116,7 @@ $dashboard = $_SESSION['role'] === 'admin'
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Customer Management</title>
+    <title>Customer Management | Gateru Home Collection</title>
 
     <link rel="stylesheet" href="../assets/css/customers.css">
 </head>
@@ -119,23 +125,19 @@ $dashboard = $_SESSION['role'] === 'admin'
 
 <div class="container">
 
-    <header>
+    <header class="page-header">
         <h1>Customer Management</h1>
         <p>Register and manage your shop customers.</p>
 
-        <a href="<?= $dashboard ?>">Back to Dashboard</a>
+        <a class="back-link" href="<?= e($dashboard) ?>">Back to Dashboard</a>
     </header>
 
     <?php if ($message): ?>
-        <div class="success">
-            <?= htmlspecialchars($message) ?>
-        </div>
+        <div class="success"><?= e($message) ?></div>
     <?php endif; ?>
 
     <?php if ($error): ?>
-        <div class="error">
-            <?= htmlspecialchars($error) ?>
-        </div>
+        <div class="error"><?= e($error) ?></div>
     <?php endif; ?>
 
     <div class="summary-card">
@@ -152,39 +154,54 @@ $dashboard = $_SESSION['role'] === 'admin'
             <input
                 type="hidden"
                 name="csrf_token"
-                value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>"
+                value="<?= e($_SESSION['csrf_token']) ?>"
             >
 
-            <label>Customer Full Name *</label>
+            <label for="full_name">Customer Full Name *</label>
             <input
                 type="text"
+                id="full_name"
                 name="full_name"
                 maxlength="150"
                 placeholder="Enter customer name"
                 required
             >
 
-            <label>Phone Number</label>
+            <label for="phone">Phone Number</label>
             <input
-                type="text"
+                type="tel"
+                id="phone"
                 name="phone"
                 maxlength="30"
                 placeholder="Enter phone number"
             >
 
-            <label>Email Address</label>
+            <label for="email">Email Address</label>
             <input
                 type="email"
+                id="email"
                 name="email"
                 maxlength="150"
                 placeholder="Enter email address"
             >
 
-            <label>Address</label>
+            <label for="address">Address</label>
             <textarea
+                id="address"
                 name="address"
+                rows="3"
                 placeholder="Enter customer address"
             ></textarea>
+
+            <p class="privacy-notice">
+                Customer information is collected for shop operations,
+                including sales and customer record management.
+                Read our
+                <a href="../privacy.php" target="_blank" rel="noopener noreferrer">
+                    Privacy Policy
+                </a>
+                to understand how this information is handled.
+            </p>
 
             <button type="submit">Register Customer</button>
 
@@ -202,12 +219,12 @@ $dashboard = $_SESSION['role'] === 'admin'
                 type="text"
                 name="search"
                 placeholder="Search by name, phone or email"
-                value="<?= htmlspecialchars($search) ?>"
+                value="<?= e($search) ?>"
             >
 
             <button type="submit">Search</button>
 
-            <a href="index.php">Clear</a>
+            <a href="index.php" class="clear-link">Clear</a>
 
         </form>
 
@@ -225,6 +242,7 @@ $dashboard = $_SESSION['role'] === 'admin'
                             <th>Email</th>
                             <th>Address</th>
                             <th>Date Registered</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
 
@@ -234,25 +252,19 @@ $dashboard = $_SESSION['role'] === 'admin'
 
                             <tr>
                                 <td><?= $index + 1 ?></td>
+                                <td><?= e($customer['full_name']) ?></td>
+                                <td><?= e($customer['phone'] ?: '-') ?></td>
+                                <td><?= e($customer['email'] ?: '-') ?></td>
+                                <td><?= e($customer['address'] ?: '-') ?></td>
+                                <td><?= e($customer['created_at']) ?></td>
 
                                 <td>
-                                    <?= htmlspecialchars($customer['full_name']) ?>
-                                </td>
-
-                                <td>
-                                    <?= htmlspecialchars($customer['phone'] ?? '-') ?>
-                                </td>
-
-                                <td>
-                                    <?= htmlspecialchars($customer['email'] ?? '-') ?>
-                                </td>
-
-                                <td>
-                                    <?= htmlspecialchars($customer['address'] ?? '-') ?>
-                                </td>
-
-                                <td>
-                                    <?= htmlspecialchars($customer['created_at']) ?>
+                                    <a
+                                        class="view-link"
+                                        href="view.php?id=<?= (int)$customer['id'] ?>"
+                                    >
+                                        View Profile
+                                    </a>
                                 </td>
                             </tr>
 
@@ -266,15 +278,15 @@ $dashboard = $_SESSION['role'] === 'admin'
 
         <?php else: ?>
 
-            <p>No customers found.</p>
+            <p class="empty-message">No customers found.</p>
 
         <?php endif; ?>
 
     </section>
 
-    <br>
-   <p><a href="view.php?id=<?= (int)$customer['id'] ?>">View Profile</a></p>
-    <a href="../sales/pos.php">Go to Point of Sale</a>
+    <div class="bottom-links">
+        <a href="../sales/pos.php">Go to Point of Sale</a>
+    </div>
 
 </div>
 

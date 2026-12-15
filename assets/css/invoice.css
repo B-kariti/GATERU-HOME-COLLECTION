@@ -8,7 +8,7 @@ body {
     background: #f1f3f6;
     margin: 0;
     padding: 25px;
-    color: #333;
+    color: #012B1D;
 }
 
 .invoice {
@@ -17,7 +17,7 @@ body {
     padding: 35px;
     background: white;
     border-radius: 8px;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    box-shadow: 0 2px 12px rgba(1, 43, 29, 0.08);
 }
 
 .invoice-header {
@@ -27,11 +27,12 @@ body {
 }
 
 .invoice-header h1 {
-    color: #243b55;
+    color: #012B1D;
 }
 
 .invoice-title {
     text-align: right;
+    color: #012B1D;
 }
 
 .details {
@@ -53,13 +54,17 @@ table {
 
 th, td {
     padding: 12px;
-    border: 1px solid #ddd;
+    border: 1px solid #dce5df;
     text-align: left;
 }
 
 th {
-    background: #243b55;
+    background: #012B1D;
     color: white;
+}
+
+tbody tr:hover {
+    background: #effaf4;
 }
 
 .totals {
@@ -68,18 +73,19 @@ th {
 }
 
 .totals h2 {
-    color: #243b55;
+    color: #012B1D;
 }
 
 .totals h3 {
-    color: #16834a;
+    color: #01B36C;
 }
 
 .footer {
     text-align: center;
     margin-top: 40px;
     padding-top: 20px;
-    border-top: 1px solid #ddd;
+    border-top: 1px solid #dce5df;
+    color: #52675d;
 }
 
 .actions {
@@ -90,18 +96,33 @@ th {
 }
 
 .actions button {
-    background: #16834a;
+    background: #012B1D;
     color: white;
     border: none;
     padding: 12px 20px;
     cursor: pointer;
     border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.2s ease;
+}
+
+.actions button:hover {
+    background: #01B36C;
 }
 
 .actions a {
     padding: 12px 20px;
-    color: #243b55;
+    color: #012B1D;
+    font-weight: bold;
+    text-decoration: none;
 }
+
+.actions a:hover {
+    color: #01B36C;
+    text-decoration: underline;
+}
+
+/* Print */
 
 @media print {
     body {
@@ -118,7 +139,15 @@ th {
     .actions {
         display: none;
     }
+
+    th {
+        background: #eeeeee !important;
+        color: #012B1D !important;
+        print-color-adjust: exact;
+    }
 }
+
+/* Responsive Design */
 
 @media (max-width: 600px) {
     body {
@@ -136,5 +165,16 @@ th {
 
     .invoice-title {
         text-align: left;
+    }
+
+    .actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .actions button,
+    .actions a {
+        text-align: center;
+        width: 100%;
     }
 }

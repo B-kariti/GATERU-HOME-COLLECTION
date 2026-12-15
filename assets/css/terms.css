@@ -5,30 +5,31 @@
     width: 92%;
     max-width: 1100px;
     margin: 25px auto;
+    font-family: Arial, sans-serif;
 }
 
 .terms-content {
     background: #ffffff;
     padding: 35px;
     border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    box-shadow: 0 3px 12px rgba(1, 43, 29, 0.07);
     color: #333333;
 }
 
 .terms-content h1 {
-    color: #172554;
+    color: #012B1D;
     font-size: 30px;
     margin-bottom: 8px;
 }
 
 .policy-subtitle {
-    color: #475569;
+    color: #596b60;
     font-size: 16px;
     margin-bottom: 8px;
 }
 
 .effective-date {
-    color: #64748b;
+    color: #68756e;
     font-size: 13px;
     margin-bottom: 30px;
 }
@@ -38,10 +39,10 @@
 }
 
 .terms-content h2 {
-    color: #172554;
+    color: #012B1D;
     font-size: 19px;
     margin-bottom: 12px;
-    border-bottom: 2px solid #d4a017;
+    border-bottom: 2px solid #01B36C;
     padding-bottom: 7px;
 }
 
@@ -62,9 +63,20 @@
     line-height: 1.7;
 }
 
+.terms-content a {
+    color: #017a49;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.terms-content a:hover {
+    color: #b94c00;
+    text-decoration: underline;
+}
+
 .terms-note {
-    background: #f1f5f9;
-    border-left: 4px solid #d4a017;
+    background: #eaf7f0;
+    border-left: 4px solid #F56D07;
     padding: 15px;
     margin-top: 30px;
     border-radius: 5px;
@@ -72,7 +84,7 @@
 
 .terms-note p {
     margin: 0;
-    color: #172554;
+    color: #012B1D;
     font-weight: 600;
 }
 
@@ -81,7 +93,7 @@
 .terms-content a:focus-visible,
 .main-navigation a:focus-visible,
 .main-footer a:focus-visible {
-    outline: 3px solid #d4a017;
+    outline: 3px solid #F56D07;
     outline-offset: 4px;
 }
 
@@ -109,6 +121,23 @@
     .terms-content p,
     .terms-content li {
         font-size: 14px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .terms-container {
+        width: 100%;
+        padding: 0 10px;
+    }
+
+    .terms-content {
+        padding: 18px;
+    }
+
+    .terms-content h1 {
+        font-size: 23px;
     }
 
 }

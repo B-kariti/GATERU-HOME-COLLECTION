@@ -16,23 +16,25 @@ body {
     margin: auto;
 }
 
-h1, h2 {
-    color: #20334a;
+h1,
+h2 {
+    color: #012B1D;
 }
 
 .form-section,
 .list-section {
-    background: white;
+    background: #ffffff;
     padding: 25px;
     margin: 25px 0;
     border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    box-shadow: 0 2px 8px rgba(1, 43, 29, 0.06);
 }
 
 label {
     display: block;
     margin-top: 15px;
     font-weight: bold;
+    color: #012B1D;
 }
 
 input,
@@ -40,27 +42,48 @@ textarea {
     width: 100%;
     padding: 11px;
     margin-top: 7px;
-    border: 1px solid #ccc;
+    border: 1px solid #cbd5d0;
     border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #263238;
+    background: #ffffff;
+}
+
+input:focus,
+textarea:focus {
+    outline: 2px solid #01B36C;
+    border-color: #017a49;
 }
 
 textarea {
     min-height: 80px;
+    resize: vertical;
 }
 
 button {
-    background: #176b50;
-    color: white;
+    background: #012B1D;
+    color: #ffffff;
     border: none;
     padding: 11px 18px;
     margin-top: 18px;
     border-radius: 5px;
     cursor: pointer;
+    font-weight: bold;
+    transition: background 0.2s ease;
 }
 
 button:hover {
-    background: #10523c;
+    background: #01B36C;
+    color: #012B1D;
 }
+
+button:focus-visible {
+    outline: 3px solid #F56D07;
+    outline-offset: 3px;
+}
+
+/* SEARCH FORM */
 
 .search-form {
     display: flex;
@@ -75,40 +98,92 @@ button:hover {
 
 .search-form button {
     margin-top: 7px;
+    white-space: nowrap;
+}
+
+/* TABLE */
+
+.list-section {
+    overflow-x: auto;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
     margin-top: 20px;
-    background: white;
+    background: #ffffff;
 }
 
-th, td {
+th,
+td {
     padding: 13px;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid #e0e9e3;
     text-align: left;
 }
 
 th {
-    background: #20334a;
-    color: white;
+    background: #012B1D;
+    color: #ffffff;
+    font-weight: bold;
+    white-space: nowrap;
 }
 
+tbody tr:nth-child(even) {
+    background: #f4f8f5;
+}
+
+tbody tr:hover {
+    background: #e8f7ef;
+}
+
+/* MESSAGES */
+
 .success {
-    color: #176b50;
+    color: #017a49;
+    font-weight: bold;
+    background: #e8f7ef;
+    padding: 10px;
+    border-radius: 5px;
 }
 
 .error {
-    color: #c0392b;
+    color: #b42318;
+    font-weight: bold;
+    background: #fdecec;
+    padding: 10px;
+    border-radius: 5px;
 }
 
+/* RESPONSIVE */
+
 @media (max-width: 700px) {
+    body {
+        padding: 12px;
+    }
+
+    .form-section,
+    .list-section {
+        padding: 17px;
+    }
+
     .list-section {
         overflow-x: auto;
     }
 
+    table {
+        min-width: 650px;
+    }
+
     .search-form {
         flex-wrap: wrap;
+    }
+
+    .search-form input {
+        max-width: 100%;
+        flex: 1 1 100%;
+    }
+
+    .search-form button {
+        margin-top: 5px;
     }
 }

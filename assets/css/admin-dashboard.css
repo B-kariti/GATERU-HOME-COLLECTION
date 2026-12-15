@@ -5,10 +5,20 @@
     box-sizing: border-box;
 }
 
+:root {
+    --forest-green: #012B1D;
+    --jungle-green: #01B36C;
+    --pumpkin-orange: #F56D07;
+    --light-background: #F4F8F5;
+    --text-dark: #263A32;
+    --text-muted: #64756C;
+    --white: #FFFFFF;
+}
+
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #f4f6fa;
-    color: #263445;
+    background: var(--light-background);
+    color: var(--text-dark);
     min-height: 100vh;
 }
 
@@ -18,12 +28,14 @@ body {
     padding: 30px;
 }
 
+/* DASHBOARD HEADER */
 .dashboard-header {
-    background: #20334a;
-    color: white;
+    background: var(--forest-green);
+    color: var(--white);
     padding: 30px;
     border-radius: 12px;
     margin-bottom: 30px;
+    border-bottom: 5px solid var(--pumpkin-orange);
 }
 
 .dashboard-header h1 {
@@ -32,18 +44,21 @@ body {
 }
 
 .dashboard-header p {
-    color: #d6e0eb;
+    color: #D5E9DF;
 }
 
 .dashboard-header .role {
     display: inline-block;
     margin-top: 12px;
     padding: 7px 13px;
-    background: #176b50;
+    background: var(--jungle-green);
+    color: var(--forest-green);
     border-radius: 20px;
     font-size: 13px;
+    font-weight: bold;
 }
 
+/* DASHBOARD SECTIONS */
 .dashboard-section {
     margin-bottom: 30px;
 }
@@ -51,9 +66,12 @@ body {
 .dashboard-section h2 {
     font-size: 21px;
     margin-bottom: 18px;
-    color: #20334a;
+    color: var(--forest-green);
+    border-left: 4px solid var(--pumpkin-orange);
+    padding-left: 12px;
 }
 
+/* STATISTICS GRID */
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -62,15 +80,21 @@ body {
 }
 
 .stat-card {
-    background: white;
+    background: var(--white);
     padding: 24px;
     border-radius: 10px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
-    border-left: 4px solid #176b50;
+    box-shadow: 0 3px 12px rgba(1, 43, 29, 0.07);
+    border-left: 4px solid var(--jungle-green);
+    transition: 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    border-left-color: var(--pumpkin-orange);
 }
 
 .stat-card h3 {
-    color: #64748b;
+    color: var(--text-muted);
     font-size: 14px;
     margin-bottom: 12px;
 }
@@ -78,9 +102,10 @@ body {
 .stat-card p {
     font-size: 27px;
     font-weight: bold;
-    color: #20334a;
+    color: var(--forest-green);
 }
 
+/* MANAGEMENT GRID */
 .management-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -90,61 +115,80 @@ body {
 .management-card {
     display: block;
     text-decoration: none;
-    color: #263445;
-    background: white;
+    color: var(--text-dark);
+    background: var(--white);
     padding: 23px;
     border-radius: 10px;
-    border: 1px solid #e5eaf0;
+    border: 1px solid #DCE9E1;
     transition: 0.2s ease;
 }
 
 .management-card:hover {
     transform: translateY(-4px);
-    border-color: #176b50;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    border-color: var(--jungle-green);
+    box-shadow: 0 5px 15px rgba(1, 43, 29, 0.12);
 }
 
 .management-card h3 {
-    color: #176b50;
+    color: var(--forest-green);
     margin-bottom: 9px;
     font-size: 17px;
 }
 
 .management-card p {
     font-size: 13px;
-    color: #64748b;
+    color: var(--text-muted);
     line-height: 1.5;
 }
 
+/* DASHBOARD FOOTER */
 .dashboard-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-top: 35px;
     padding-top: 20px;
-    border-top: 1px solid #dce2e9;
+    border-top: 1px solid #DCE9E1;
 }
 
+/* LOGOUT BUTTON */
 .logout-btn {
     display: inline-block;
-    background: #c0392b;
-    color: white;
+    background: var(--pumpkin-orange);
+    color: var(--white);
     padding: 11px 20px;
     border-radius: 6px;
     text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s ease;
 }
 
 .logout-btn:hover {
-    background: #a93226;
+    background: #D95700;
+    transform: translateY(-2px);
 }
 
+/* RESPONSIVE DESIGN */
 @media (max-width: 600px) {
+
     .dashboard-container {
         padding: 15px;
     }
 
     .dashboard-header {
         padding: 22px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 22px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .management-grid {
+        grid-template-columns: 1fr;
     }
 
     .dashboard-footer {

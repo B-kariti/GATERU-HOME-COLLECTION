@@ -8,7 +8,7 @@ body {
     background: #f4f6f9;
     margin: 0;
     padding: 25px;
-    color: #333;
+    color: #012B1D;
 }
 
 .container {
@@ -17,11 +17,11 @@ body {
     background: white;
     padding: 30px;
     border-radius: 10px;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    box-shadow: 0 2px 12px rgba(1, 43, 29, 0.08);
 }
 
 h1, h2 {
-    color: #243b55;
+    color: #012B1D;
 }
 
 label {
@@ -29,14 +29,24 @@ label {
     margin-top: 16px;
     margin-bottom: 7px;
     font-weight: bold;
+    color: #012B1D;
 }
 
 input, select {
     width: 100%;
     padding: 11px;
-    border: 1px solid #ccc;
+    border: 1px solid #cbd8d1;
     border-radius: 5px;
     margin-bottom: 10px;
+    color: #012B1D;
+    background: #ffffff;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #01B36C;
+    box-shadow: 0 0 0 3px rgba(1, 179, 108, 0.12);
 }
 
 .cart-row {
@@ -50,6 +60,7 @@ input, select {
 .line-total {
     font-weight: bold;
     white-space: nowrap;
+    color: #012B1D;
 }
 
 button {
@@ -57,32 +68,53 @@ button {
     border: none;
     border-radius: 5px;
     cursor: pointer;
-    background: #243b55;
+    background: #012B1D;
     color: white;
     margin: 5px 0;
+    font-weight: bold;
+    transition: background 0.3s ease;
 }
 
 button:hover {
-    opacity: 0.9;
+    background: #01B36C;
+    color: #012B1D;
+}
+
+button:focus-visible {
+    outline: 3px solid #F56D07;
+    outline-offset: 3px;
 }
 
 .remove-row {
-    background: #b83232;
+    background: #F56D07;
+    color: #ffffff;
+}
+
+.remove-row:hover {
+    background: #c94f00;
+    color: #ffffff;
 }
 
 .submit-btn {
     width: 100%;
     margin-top: 25px;
-    background: #16834a;
+    background: #01B36C;
+    color: #012B1D;
     font-size: 16px;
 }
 
+.submit-btn:hover {
+    background: #012B1D;
+    color: #ffffff;
+}
+
 .success {
-    background: #d8f3e3;
-    color: #17663a;
+    background: #e8f7ef;
+    color: #075c35;
     padding: 12px;
     margin: 15px 0;
     border-radius: 5px;
+    border: 1px solid #b9e5cd;
 }
 
 .error {
@@ -91,13 +123,17 @@ button:hover {
     padding: 12px;
     margin: 15px 0;
     border-radius: 5px;
+    border: 1px solid #f5cccc;
 }
+
+/* Responsive Design */
 
 @media (max-width: 700px) {
     .cart-row {
         grid-template-columns: 1fr;
-        border: 1px solid #ddd;
+        border: 1px solid #dce5df;
         padding: 12px;
+        border-radius: 6px;
     }
 
     body {

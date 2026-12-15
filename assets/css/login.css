@@ -11,7 +11,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: linear-gradient(135deg, #123456, #1769aa);
+    background: linear-gradient(135deg, #012B1D, #01B36C);
     padding: 20px;
 }
 
@@ -26,21 +26,21 @@ body {
 
 .login-container h1 {
     text-align: center;
-    color: #1769aa;
+    color: #012B1D;
     margin-bottom: 10px;
     font-size: 25px;
 }
 
 .login-container h2 {
     text-align: center;
-    color: #333;
+    color: #263b32;
     margin-bottom: 25px;
     font-size: 20px;
 }
 
 .login-container p {
     text-align: center;
-    color: #666;
+    color: #64756E;
     margin-bottom: 20px;
 }
 
@@ -52,28 +52,29 @@ body {
     display: block;
     margin-bottom: 7px;
     font-weight: bold;
-    color: #333;
+    color: #012B1D;
 }
 
 .form-group input {
     width: 100%;
     padding: 13px;
-    border: 1px solid #ccc;
+    border: 1px solid #cbd8d1;
     border-radius: 7px;
     outline: none;
     font-size: 15px;
-    transition: border-color 0.3s;
+    color: #012B1D;
+    transition: border-color 0.3s, box-shadow 0.3s;
 }
 
 .form-group input:focus {
-    border-color: #1769aa;
-    box-shadow: 0 0 4px rgba(23, 105, 170, 0.2);
+    border-color: #01B36C;
+    box-shadow: 0 0 4px rgba(1, 179, 108, 0.25);
 }
 
 .login-button {
     width: 100%;
     padding: 13px;
-    background: #1769aa;
+    background: #012B1D;
     color: white;
     border: none;
     border-radius: 7px;
@@ -84,7 +85,7 @@ body {
 }
 
 .login-button:hover {
-    background: #105486;
+    background: #01B36C;
 }
 
 .error-message {
@@ -94,21 +95,23 @@ body {
     border-radius: 6px;
     margin-bottom: 18px;
     text-align: center;
+    border: 1px solid #f5cccc;
 }
 
 .success-message {
     background: #e8f5e9;
-    color: #217a35;
+    color: #075c35;
     padding: 12px;
     border-radius: 6px;
     margin-bottom: 18px;
     text-align: center;
+    border: 1px solid #b9e5cd;
 }
 
 .login-footer {
     text-align: center;
     margin-top: 22px;
-    color: #777;
+    color: #64756E;
     font-size: 13px;
 }
 
@@ -117,6 +120,8 @@ body {
         padding: 25px 20px;
     }
 }
+
+/* Registration */
 
 .register-container {
     max-width: 550px;
@@ -127,31 +132,44 @@ body {
     width: 100%;
     min-height: 85px;
     padding: 12px;
-    border: 1px solid #ccc;
+    border: 1px solid #cbd8d1;
     border-radius: 7px;
     resize: vertical;
     font-family: Arial, sans-serif;
     font-size: 14px;
+    color: #012B1D;
 }
 
 .register-container textarea:focus {
     outline: none;
-    border-color: #1769aa;
+    border-color: #01B36C;
+    box-shadow: 0 0 4px rgba(1, 179, 108, 0.2);
 }
 
 .form-heading {
-    color: #1769aa;
+    color: #012B1D;
     margin: 25px 0 18px;
     padding-bottom: 8px;
-    border-bottom: 1px solid #e5e9ee;
+    border-bottom: 2px solid #01B36C;
 }
 
 .register-container .login-footer a {
-    color: #1769aa;
+    color: #01B36C;
     text-decoration: none;
     font-weight: bold;
 }
 
 .register-container .login-footer a:hover {
+    color: #012B1D;
     text-decoration: underline;
+}
+
+/* Button Accessibility */
+
+.login-button:focus-visible,
+.register-container a:focus-visible,
+.form-group input:focus-visible,
+.register-container textarea:focus-visible {
+    outline: 3px solid #F56D07;
+    outline-offset: 3px;
 }

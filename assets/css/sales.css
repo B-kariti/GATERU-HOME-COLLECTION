@@ -8,55 +8,67 @@ body {
     background: #f4f6f9;
     margin: 0;
     padding: 25px;
-    color: #333;
+    color: #263445;
 }
 
 .container {
     max-width: 1200px;
     margin: auto;
-    background: white;
+    background: #ffffff;
     padding: 25px;
     border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 10px rgba(1, 43, 29, 0.08);
 }
 
-h1, h2 {
-    color: #243b55;
+h1,
+h2 {
+    color: #012B1D;
 }
 
 a {
-    color: #245b91;
+    color: #017a49;
     text-decoration: none;
 }
 
 a:hover {
+    color: #F56D07;
     text-decoration: underline;
+}
+
+a:focus-visible,
+.button:focus-visible {
+    outline: 3px solid #F56D07;
+    outline-offset: 3px;
 }
 
 .summary {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 15px;
     margin: 25px 0;
 }
 
 .summary-card {
-    background: #eef3f8;
+    background: #f0f6f2;
+    border-left: 4px solid #01B36C;
     padding: 18px;
     border-radius: 8px;
 }
 
 .summary-card h3 {
     font-size: 15px;
+    color: #012B1D;
 }
 
 .summary-card p {
     font-size: 22px;
     font-weight: bold;
-    color: #243b55;
+    color: #012B1D;
+    overflow-wrap: anywhere;
 }
 
 .table-container {
+    width: 100%;
     overflow-x: auto;
 }
 
@@ -66,32 +78,41 @@ table {
     margin-top: 15px;
 }
 
-th, td {
+th,
+td {
     padding: 12px;
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid #e0e9e3;
     text-align: left;
     white-space: nowrap;
 }
 
 th {
-    background: #243b55;
-    color: white;
+    background: #012B1D;
+    color: #ffffff;
+    font-weight: bold;
 }
 
-tr:hover {
-    background: #f5f7fa;
+tbody tr:nth-child(even) {
+    background: #f4f8f5;
+}
+
+tbody tr:hover {
+    background: #e8f7ef;
 }
 
 .button {
     display: inline-block;
-    background: #16834a;
-    color: white;
+    background: #012B1D;
+    color: #ffffff;
     padding: 11px 16px;
     border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.2s ease;
 }
 
 .button:hover {
-    background: #116b3c;
+    background: #01B36C;
+    color: #012B1D;
     text-decoration: none;
 }
 
@@ -100,7 +121,41 @@ tr:hover {
         padding: 10px;
     }
 
+    .container {
+        padding: 18px;
+    }
+
     .summary {
         grid-template-columns: 1fr;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .summary-card {
+        width: 100%;
+    }
+}
+
+@media print {
+    body {
+        background: #ffffff;
+        padding: 0;
+    }
+
+    .container {
+        max-width: 100%;
+        box-shadow: none;
+        padding: 10px;
+    }
+
+    .button {
+        display: none;
+    }
+
+    th {
+        background: #eeeeee !important;
+        color: #000000;
     }
 }

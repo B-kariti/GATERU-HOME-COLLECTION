@@ -3,8 +3,9 @@
     width: 100%;
     min-height: 100vh;
     padding: 40px 20px;
-    background: #f5f6fa;
+    background: #f4f6f9;
     box-sizing: border-box;
+    font-family: Arial, sans-serif;
 }
 
 .refund-content {
@@ -13,25 +14,27 @@
     padding: 40px;
     background: #ffffff;
     border-radius: 10px;
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+    box-shadow: 0 3px 15px rgba(1, 43, 29, 0.08);
 }
 
 .refund-content h1 {
-    color: #172b4d;
+    color: #012B1D;
     font-size: 30px;
     margin-bottom: 10px;
 }
 
 .refund-content h2 {
-    color: #172b4d;
+    color: #012B1D;
     font-size: 20px;
     margin-top: 30px;
     margin-bottom: 12px;
+    border-left: 4px solid #01B36C;
+    padding-left: 12px;
 }
 
 .refund-content p,
 .refund-content li {
-    color: #444;
+    color: #444444;
     font-size: 15px;
     line-height: 1.8;
 }
@@ -40,8 +43,12 @@
     padding-left: 25px;
 }
 
+.refund-content li {
+    margin-bottom: 6px;
+}
+
 .last-updated {
-    color: #777 !important;
+    color: #68756e !important;
     font-size: 13px !important;
     margin-bottom: 25px;
 }
@@ -50,19 +57,21 @@
     display: inline-block;
     margin-top: 35px;
     padding: 12px 22px;
-    background: #172b4d;
+    background: #012B1D;
     color: #ffffff;
     border-radius: 5px;
     text-decoration: none;
+    font-weight: bold;
     transition: background 0.3s ease;
 }
 
 .back-button:hover {
-    background: #b8860b;
+    background: #01B36C;
+    color: #012B1D;
 }
 
 .back-button:focus-visible {
-    outline: 3px solid #b8860b;
+    outline: 3px solid #F56D07;
     outline-offset: 3px;
 }
 
@@ -81,5 +90,10 @@
 
     .refund-content h2 {
         font-size: 18px;
+    }
+
+    .refund-content p,
+    .refund-content li {
+        font-size: 14px;
     }
 }
